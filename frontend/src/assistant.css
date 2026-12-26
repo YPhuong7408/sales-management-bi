@@ -1,0 +1,12 @@
+.assistant-root .assistant-panel {
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(730px, calc(100dvh - 48px));
+}
+.assistant-source {display:grid;gap:5px;padding:10px 14px 0;font-size:12px;font-weight:600}
+.assistant-source select {padding:7px;border:1px solid var(--border-strong);border-radius:8px;min-width:0;font:inherit;color:var(--brand-dark);background:var(--surface)}
+.assistant-panel .assistant-messages {position:relative;min-height:0;max-height:420px;overscroll-behavior:contain}
+.assistant-messages .assistant-msg {flex-shrink:0;overflow-wrap:anywhere}
+.assistant-block strong {display:block;color:var(--brand-dark);line-height:1.4}
+.assistant-block p {margin:4px 0;font-size:13px;line-height:1.55}
+.assistant-block + .assistant-block {padding-top:10px;margin-top:10px;border-top:1px solid var(--border-strong)}
+@media(max-height:550px){.assistant-panel .assistant-prompts{display:none}}

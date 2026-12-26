@@ -1,0 +1,12 @@
+import React,{useEffect,useState} from 'react';
+export default function TransferPackEditor({productId,unit}){
+ const [ready,setReady]=useState(false),[rows,setRows]=useState([]),[edit,setEdit]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function load(signal){const r=await fetch(`/api/supply-workflow/products/${productId}/packs`,{signal});const d=await r.json();if(!r.ok)throw Error(d.message);setRows(d.data);}
+ useEffect(()=>{const c=new AbortController();setReady(false);setRows([]);setEdit(null);fetch('/api/supply-workflow/ready',{signal:c.signal}).then(r=>r.json()).then(d=>{if(d.ready&&!c.signal.aborted){setReady(true);return load(c.signal);}}).catch(e=>{if(!c.signal.aborted)setError(e.message);});return()=>c.abort();},[productId]);
+ if(!ready)return null;
+ return <section><h4>Quy cách cấp hàng từ kho tổng</h4><p>Đơn vị cơ sở: {unit||'Chưa có, cần bổ sung trước'}. Hệ số riêng cho SKU này, không sửa hồi tố quy cách đã dùng.</p>{error&&<p role="alert">{error}</p>}
+ <button disabled={busy||!unit} onClick={()=>setEdit({})}>Thêm quy cách</button><ul>{rows.map(r=><li key={r.id}>{r.code} · {r.name}: 1 = {r.factor} {unit} · {r.active?'Đang dùng':'Ngừng dùng'} <button disabled={busy} onClick={()=>setEdit(r)}>Sửa / ngừng dùng</button></li>)}</ul>
+ {edit&&<form key={edit.id??'new'} className="account-form" onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);setBusy(true);setError('');try{const r=await fetch(`/api/supply-workflow/products/${productId}/packs${edit.id?'/'+edit.id:''}`,{method:edit.id?'PATCH':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:f.get('code'),name:f.get('name'),factor:Number(f.get('factor')),active:f.get('active')==='on',...(edit.id?{version:edit.version}:{})})});const d=await r.json();if(!r.ok)throw Error(d.message);await load();setEdit(null);}catch(x){setError(x.message);}finally{setBusy(false);}}}>
+ <label>Mã quy cách<input name="code" required maxLength={30} defaultValue={edit.code??''}/></label><label>Tên quy cách<input name="name" required maxLength={60} defaultValue={edit.name??''}/></label><label>Số đơn vị cơ sở trong 1 quy cách<input name="factor" type="number" required min="1" max="1000000" step="1" defaultValue={edit.factor??''}/></label><label><input type="checkbox" name="active" defaultChecked={edit.active??true}/> Đang sử dụng</label><button disabled={busy}>Lưu quy cách</button><button type="button" disabled={busy} onClick={()=>setEdit(null)}>Đóng</button></form>}
+ </section>;
+}

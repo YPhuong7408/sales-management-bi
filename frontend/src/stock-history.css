@@ -1,0 +1,25 @@
+.dashboard .kpi-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.dashboard .kpi-card {container-type:inline-size}
+.dashboard .kpi-value-row {flex-wrap:wrap;align-items:center;row-gap:6px}
+.dashboard .kpi-value {
+  white-space:nowrap;
+  overflow-wrap:normal;
+  font-size:clamp(14px, 9.3cqi, 25px);
+  font-variant-numeric:tabular-nums;
+}
+.dashboard .kpi-value-row svg {flex:none}
+.dashboard .kpi-value-row .kpi-value {flex:none}
+.dashboard .kpi-card a.kpi-value {color:inherit;text-decoration:underline;text-underline-offset:4px}
+.stock-history .account-table {overflow:auto;max-height:58vh}
+.stock-history .account-table thead {position:sticky;top:0;background:var(--surface);z-index:1}
+.stock-history .account-table td:nth-child(n+3) {white-space:nowrap}
+.stock-history .segmented-tabs {flex-wrap:wrap}
+.stock-history .warehouse-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+@media(min-width:1220px) {
+  .dashboard .kpi-grid:has(> :nth-child(6)) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1960px) {
+  .dashboard .kpi-grid:has(> :nth-child(6)) {grid-template-columns:repeat(6,minmax(0,1fr))}
+}
