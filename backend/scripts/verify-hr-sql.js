@@ -1,0 +1,92 @@
+// All writes are restricted to a newly prepared isolated test DB; never use on production.
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+import sql from 'mssql';
+import { getDatabaseConfig } from '../src/config/db.js';
+import { createEmployeeRepository } from '../src/employees/repository.js';
+import { shiftBody, attendanceBody } from '../src/employees/domain.js';
+const { database } = JSON.parse(await readFile(new URL('../../.work/hr-test-db.json', import.meta.url), 'utf8'));
+assert.match(database, /^SalesBI_HRTest_\d+$/);
+const pool = await new sql.ConnectionPool({ ...getDatabaseConfig(), database }).connect();
+const repo = createEmployeeRepository(async () => pool, () => '2026-11-19T20:00:00');
+const admin = { id: null, employeeId: null, storeId: null, role: 'Admin', localAdmin: true };
+const manager = { id: 1, employeeId: 1, storeId: 1, role: 'StoreManager' };
+const staff = { id: 2, employeeId: 2, storeId: 1, role: 'Staff' };
+const other = { id: 3, employeeId: 3, storeId: 2, role: 'Staff' };
+const results = []; const pass = text => { results.push(text); console.log('PASS ' + text); };
+const query = { from: '2026-11-18', to: '2026-11-25', employeeId: null, storeId: null };
+const shiftInput = { name: 'TEST day', start: '08:00', end: '17:00', breakMinutes: 60, lateGrace: 5, earlyGrace: 5, overtimeMinimum: 30, active: true };
+const expect = (promise, code) => assert.rejects(promise, error => error.code === code);
+try {
+  assert.equal((await repo.employees(staff)).length, 1);
+  assert.equal((await repo.employees(manager)).length, 2);
+  assert.equal((await repo.employees(admin)).length, 3);
+  await expect(repo.attendance(staff, { ...query, employeeId: 1 }), 'HR_FORBIDDEN');
+  await expect(repo.attendance(manager, { ...query, employeeId: 3 }), 'HR_FORBIDDEN');
+  await expect(repo.attendance(manager, { ...query, storeId: 2 }), 'HR_FORBIDDEN');
+  await expect(repo.saveShift(manager, shiftBody(shiftInput)), 'HR_FORBIDDEN');
+  pass('personal and branch scopes plus Admin-only shift configuration');
+
+  const day = await repo.saveShift(admin, shiftBody(shiftInput));
+  const night = await repo.saveShift(admin, shiftBody({ ...shiftInput, name: 'TEST night', start: '22:00', end: '06:00', breakMinutes: 30 }));
+  await expect(repo.assign(manager, { employeeId: 3, shiftId: day, day: '2026-11-18' }), 'HR_NOT_FOUND');
+  const assignment = await repo.assign(manager, { employeeId: 2, shiftId: day, day: '2026-11-18' });
+  await expect(repo.assign(manager, { employeeId: 2, shiftId: day, day: '2026-11-18' }), 'HR_OVERLAP');
+  const two = await Promise.allSettled([repo.assign(manager, { employeeId: 2, shiftId: day, day: '2026-11-19' }), repo.assign(manager, { employeeId: 2, shiftId: day, day: '2026-11-19' })]);
+  assert.equal(two.filter(result => result.status === 'fulfilled').length, 1);
+  pass('overlapping/duplicate assignments and concurrent requests cannot create duplicates');
+
+  const clock = attendanceBody({ absent: false, inAt: '2026-11-18T08:10', outAt: '2026-11-18T17:45', note: 'TEST actual' });
+  await expect(repo.saveAttendance(staff, assignment, clock), 'HR_FORBIDDEN');
+  await expect(repo.saveAttendance(other, assignment, clock), 'HR_FORBIDDEN');
+  await repo.saveAttendance(manager, assignment, clock);
+  await expect(repo.saveAttendance(manager, assignment, clock), 'HR_DUPLICATE');
+  let record = (await repo.attendance(staff, query)).data.find(row => row.id === assignment);
+  assert.deepEqual([record.workMinutes, record.overtimeMinutes, record.lateMinutes], [515, 35, 10]);
+  const oldVersion = record.version;
+  await repo.saveAttendance(manager, assignment, { ...clock, version: record.version, note: 'TEST updated' });
+  await expect(repo.saveAttendance(manager, assignment, { ...clock, version: oldVersion }), 'HR_CONFLICT');
+  let shift = (await repo.options(admin)).shifts.find(row => row.id === day);
+  await repo.saveShift(admin, { ...shiftBody({ ...shiftInput, lateGrace: 20 }), version: shift.version }, day);
+  record = (await repo.attendance(staff, query)).data.find(row => row.id === assignment);
+  assert.equal(record.lateMinutes, 10);
+  const nightAssignment = await repo.assign(manager, { employeeId: 1, shiftId: night, day: '2026-11-18' });
+  await repo.saveAttendance(manager, nightAssignment, attendanceBody({ absent: false, inAt: '2026-11-18T22:00', outAt: '2026-11-19T06:00' }));
+  assert.equal((await repo.attendance(manager, query)).data.find(row => row.id === nightAssignment).workMinutes, 450);
+  pass('real attendance, stale-version conflict, immutable shift rules and overnight calculations');
+
+  for (const date of ['2026-11-20', '2026-11-21', '2026-11-22']) await repo.assign(manager, { employeeId: 2, shiftId: day, day: date });
+  const request = date => ({ employeeId: 2, from: date, to: date, paid: true, reason: 'TEST annual leave' });
+  await expect(repo.requestLeave(staff, request('2026-11-20')), 'HR_NO_QUOTA');
+  await repo.saveBalance(admin, { employeeId: 2, year: 2026, allowed: 1 });
+  const first = await repo.requestLeave(staff, request('2026-11-20'));
+  const second = await repo.requestLeave(staff, request('2026-11-21'));
+  const leaves = await repo.leaves(staff, query);
+  const firstRow = leaves.find(row => row.id === first), secondRow = leaves.find(row => row.id === second);
+  await expect(repo.decideLeave(staff, first, { version: firstRow.version, note: '' }, 'approve'), 'HR_FORBIDDEN');
+  await expect(repo.decideLeave({ ...manager, storeId: 2 }, first, { version: firstRow.version, note: '' }, 'approve'), 'HR_NOT_FOUND');
+  const approvals = await Promise.allSettled([repo.decideLeave(manager, first, { version: firstRow.version, note: '' }, 'approve'), repo.decideLeave(manager, second, { version: secondRow.version, note: '' }, 'approve')]);
+  assert.equal(approvals.filter(result => result.status === 'fulfilled').length, 1);
+  const balance = (await repo.balances(staff, 2026))[0]; assert.deepEqual([balance.allowed, balance.used, balance.remaining], [1, 1, 0]);
+  await expect(repo.saveBalance(admin, { employeeId: 2, year: 2026, allowed: 0 }), 'HR_QUOTA');
+  const approved = (await repo.attendance(staff, query)).data.find(row => row.leaveApproved);
+  await expect(repo.saveAttendance(manager, approved.id, clock), 'HR_LEAVE_CONFLICT');
+  pass('paid-leave prerequisites, cross-branch denial and concurrent approvals cannot overdraw quota');
+
+  await repo.assign(manager, { employeeId: 1, shiftId: day, day: '2026-11-20' });
+  const ownLeave = await repo.requestLeave(manager, { employeeId: 1, from: '2026-11-20', to: '2026-11-20', paid: false, reason: 'TEST unpaid' });
+  const own = (await repo.leaves(manager, query)).find(row => row.id === ownLeave);
+  await expect(repo.decideLeave(manager, ownLeave, { version: own.version, note: '' }, 'approve'), 'HR_SELF_APPROVAL');
+  await repo.decideLeave(admin, ownLeave, { version: own.version, note: '' }, 'approve');
+  assert.equal((await repo.balances(manager, 2026)).find(row => row.employeeId === 1).used, 0);
+  pass('manager cannot approve own leave; unpaid leave does not consume paid quota');
+
+  const cancellable = await repo.assign(manager, { employeeId: 1, shiftId: day, day: '2026-11-23' });
+  const cancelRow = (await repo.attendance(manager, query)).data.find(row => row.id === cancellable);
+  await repo.cancelAssignment(manager, cancellable, cancelRow.assignmentVersion);
+  assert.ok(!(await repo.attendance(manager, query)).data.some(row => row.id === cancellable));
+  const empty = await repo.attendance(staff, { ...query, from: '2026-12-01', to: '2026-12-02' });
+  assert.equal(empty.summary.attendanceRate, null); assert.equal(empty.summary.workDays, 0);
+  pass('soft-cancel unrecorded assignment and empty summaries preserve missing denominators');
+  await writeFile(new URL('../../database/imports/hr-phase1-test-results-20261119.json', import.meta.url), JSON.stringify({ database, mainDataWritten: false, passed: results.length, results }, null, 2));
+} finally { await pool.close(); }

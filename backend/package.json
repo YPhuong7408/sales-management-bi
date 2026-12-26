@@ -1,0 +1,29 @@
+{
+  "name": "sales-management-bi-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "demo:bi": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-history-demo.ps1",
+    "supplier:audit": "node scripts/audit-supplier-readonly.js",
+    "start": "node src/index.js",
+    "test": "node --test",
+    "email:check": "node scripts/verify-email.js",
+    "email:verify": "node scripts/verify-email.js --connect",
+    "hr:test:sql": "node scripts/verify-hr-sql.js",
+    "hr:check": "node scripts/verify-hr-read.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "mssql": "^12.7.13",
+    "nodemailer": "^10.5.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  }
+}
