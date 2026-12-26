@@ -1,0 +1,124 @@
+table FactBranchTransfer
+	lineageTag: 58ac9633-ffca-4bec-8f25-d16d13be8ec6
+
+	column TransferKey
+		dataType: int64
+		lineageTag: 1bfd367f-a49b-4929-92c9-d1b5c39c61bc
+		summarizeBy: count
+		sourceColumn: TransferKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransferId
+		dataType: int64
+		lineageTag: 8c23ce68-e543-4705-9d6a-a61f43ab9924
+		summarizeBy: count
+		sourceColumn: TransferId
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		lineageTag: 87c0a8ce-708b-472f-99cb-55051d3aa70d
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column ProductKey
+		dataType: int64
+		lineageTag: 424c63b1-b817-41e3-8b6c-4a3abe4d3437
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column SourceWarehouseKey
+		dataType: int64
+		lineageTag: 00b223fd-abe9-4158-a2b2-bbb32dad209c
+		summarizeBy: count
+		sourceColumn: SourceWarehouseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DestWarehouseKey
+		dataType: int64
+		lineageTag: 0c0d422b-c724-4e5b-935e-330b5084cf5c
+		summarizeBy: none
+		sourceColumn: DestWarehouseKey
+
+	column DestStoreKey
+		dataType: int64
+		lineageTag: 15cf1003-bda7-4f44-b057-ea45495abab6
+		summarizeBy: none
+		sourceColumn: DestStoreKey
+
+	column EmployeeKey
+		dataType: int64
+		lineageTag: 8693630f-0bec-4861-8713-8b29700c9c83
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: cf702a91-d5e5-4260-bed0-01e5822d48f9
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column TransferValue
+		dataType: double
+		formatString: #,0
+		lineageTag: 77faf4fe-1180-4c26-a57e-f2b116e33828
+		summarizeBy: sum
+		sourceColumn: TransferValue
+
+	column LotId
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c730ea4-d599-4887-bcf1-c89130274cf0
+		summarizeBy: count
+		sourceColumn: LotId
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransferCode
+		dataType: string
+		lineageTag: 6cc15a77-23f7-4db7-a7c8-bf2afc94854a
+		summarizeBy: none
+		sourceColumn: TransferCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotCode
+		dataType: string
+		lineageTag: b54578ed-1b73-4d4d-85a1-fa023f2c9904
+		summarizeBy: none
+		sourceColumn: LotCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		lineageTag: 3a1db65e-5b45-443d-aa16-59b2ea3666f3
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReceivedAtVN
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4de02562-3092-467a-bb56-d9bd316a256e
+		summarizeBy: none
+		sourceColumn: ReceivedAtVN
+
+		variation Variation
+			isDefault
+			relationship: d172b101-bef1-45ba-aee8-870a623b779f
+			defaultHierarchy: LocalDateTable_68420be6-e2f4-4a3a-a6de-75f3b4f4ff34.'Phân cấp ngày tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactBranchTransfer = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="FactBranchTransfer"]}[Data] in Data
+

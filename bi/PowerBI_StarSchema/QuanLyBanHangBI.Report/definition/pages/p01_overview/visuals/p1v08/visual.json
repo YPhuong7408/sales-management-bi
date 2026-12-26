@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p1v08",
+  "position": {
+    "x": 894,
+    "y": 92,
+    "z": 8,
+    "width": 195,
+    "height": 100,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Giá trị đơn TB (AOV)"
+                }
+              },
+              "queryRef": "_Measures.Giá trị đơn TB (AOV)",
+              "displayName": "Giá trị đơn TB (AOV)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

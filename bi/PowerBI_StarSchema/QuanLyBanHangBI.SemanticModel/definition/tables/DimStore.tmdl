@@ -1,0 +1,45 @@
+table DimStore
+	lineageTag: 8d53f2dd-1bbf-4fff-9081-c473e2aef53d
+
+	column StoreKey
+		dataType: int64
+		lineageTag: d6972692-a8ed-4a1e-a230-f3d5514a47e2
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column StoreId
+		dataType: int64
+		lineageTag: c4f4f8ad-e05d-410c-b0ee-a80a0b83e446
+		summarizeBy: count
+		sourceColumn: StoreId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mã chi nhánh'
+		dataType: string
+		lineageTag: b00ecc68-f67c-4c29-b725-baa77029ea5a
+		summarizeBy: none
+		sourceColumn: StoreCode
+
+	column 'Chi nhánh'
+		dataType: string
+		lineageTag: 237aa990-56ff-479b-9ecb-f1b7a566a165
+		summarizeBy: none
+		sourceColumn: StoreName
+
+	column 'Địa chỉ'
+		dataType: string
+		lineageTag: 3be8e9a8-87d3-4bf1-8824-ca24e839e5a4
+		summarizeBy: none
+		sourceColumn: Address
+
+	column 'Đang hoạt động'
+		dataType: boolean
+		lineageTag: b76c22e6-39c7-4abf-8227-4cf43dd6a2a7
+		summarizeBy: none
+		sourceColumn: IsActive
+
+	partition DimStore = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="DimStore"]}[Data] in Data
+

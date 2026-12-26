@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/21/2026 6:55:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="localhost"
+  DTS:CreatorName="SalesManagementBI"
+  DTS:DTSID="{9F8D2E10-7A4B-4D1E-9C3A-100000000001}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5035.3"
+  DTS:LocaleID="1066"
+  DTS:ObjectName="Load_QuanLyBanHangBI_DW"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{9F8D2E10-7A4B-4D1E-9C3A-100000000002}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_QuanLyBanHangBI_DW]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{9F8D2E10-7A4B-4D1E-9C3A-100000000010}"
+      DTS:ObjectName="CM_QuanLyBanHangBI_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=QuanLyBanHangBI_DW;Integrated Security=True;TrustServerCertificate=True;Application Name=SSIS-Load_QuanLyBanHangBI_DW;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9F8D2E10-7A4B-4D1E-9C3A-100000000020}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SourceDatabase">
+      <DTS:VariableValue DTS:DataType="8">QuanLyBanHangBI</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\01 Validate Source Database"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Kiểm tra tính hợp lệ của database nguồn OLTP trước khi chạy ETL"
+      DTS:DTSID="{9F8D2E10-7A4B-4D1E-9C3A-100000000101}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="01 Validate Source Database"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"EXEC etl.usp_ValidateSourceDatabase @SourceDatabase = N'" + @[User::SourceDatabase] + "';"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9F8D2E10-7A4B-4D1E-9C3A-100000000010}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_ValidateSourceDatabase @SourceDatabase = N'QuanLyBanHangBI';"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\02 Load Dimensions (Star Schema)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Trích xuất và nạp toàn bộ bảng Dimension (Store, Warehouse, Product, Customer, Employee)"
+      DTS:DTSID="{9F8D2E10-7A4B-4D1E-9C3A-100000000102}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="02 Load Dimensions (Star Schema)"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"DECLARE @rows INT; EXEC etl.usp_LoadDimensions @SourceDatabase = N'" + @[User::SourceDatabase] + "', @RowsAffected = @rows OUTPUT;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9F8D2E10-7A4B-4D1E-9C3A-100000000010}"
+          SQLTask:SqlStatementSource="DECLARE @rows INT; EXEC etl.usp_LoadDimensions @SourceDatabase = N'QuanLyBanHangBI', @RowsAffected = @rows OUTPUT;"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\03 Load Facts and Reconcile OLTP vs DW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Nạp các bảng Fact (Sales, CentralIntake, BranchTransfer, InventoryMovement, InventorySnapshot), đối soát OLTP vs DW và ghi etl.BatchLog"
+      DTS:DTSID="{9F8D2E10-7A4B-4D1E-9C3A-100000000103}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="03 Load Facts and Reconcile OLTP vs DW"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"EXEC etl.usp_RunFullETL @SourceDatabase = N'" + @[User::SourceDatabase] + "';"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9F8D2E10-7A4B-4D1E-9C3A-100000000010}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_RunFullETL @SourceDatabase = N'QuanLyBanHangBI';"
+          xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_Validate_To_Dim]"
+      DTS:CreationName=""
+      DTS:DTSID="{9F8D2E10-7A4B-4D1E-9C3A-100000000201}"
+      DTS:From="Package\01 Validate Source Database"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint_Validate_To_Dim"
+      DTS:To="Package\02 Load Dimensions (Star Schema)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_Dim_To_Fact]"
+      DTS:CreationName=""
+      DTS:DTSID="{9F8D2E10-7A4B-4D1E-9C3A-100000000202}"
+      DTS:From="Package\02 Load Dimensions (Star Schema)"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint_Dim_To_Fact"
+      DTS:To="Package\03 Load Facts and Reconcile OLTP vs DW" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

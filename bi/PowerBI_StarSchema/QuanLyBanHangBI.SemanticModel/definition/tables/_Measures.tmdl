@@ -1,0 +1,88 @@
+table _Measures
+	lineageTag: 87d44f89-582c-40c0-8afe-4f66494a48db
+
+	measure 'Doanh thu thuần' = CALCULATE(SUM(FactSales[NetRevenue]), FactSales[Trạng thái đơn] = "Completed")
+		formatString: #,0 "₫"
+		lineageTag: bea48972-428b-41e0-9573-4c0262103c50
+
+	measure 'Giá vốn (COGS)' = CALCULATE(SUM(FactSales[COGS]), FactSales[Trạng thái đơn] = "Completed")
+		formatString: #,0 "₫"
+		lineageTag: 9049a3f4-c488-42c9-af4a-238f649e557f
+
+	measure 'Lợi nhuận gộp' = CALCULATE(SUM(FactSales[GrossProfit]), FactSales[Trạng thái đơn] = "Completed")
+		formatString: #,0 "₫"
+		lineageTag: e6f4a4b3-be79-4e4e-9e8e-bd4cc575ada1
+
+	measure 'Biên lợi nhuận %' = DIVIDE([Lợi nhuận gộp], [Doanh thu thuần], 0)
+		formatString: 0.0%
+		lineageTag: 6b6bec31-b028-490d-a30b-dd3b23df0da1
+
+	measure 'Tổng giảm giá' = CALCULATE(SUM(FactSales[DiscountAmount]), FactSales[Trạng thái đơn] = "Completed")
+		formatString: #,0 "₫"
+		lineageTag: 80a5d0cd-933a-4c1d-875a-73585c3f9a17
+
+	measure 'Đơn hoàn tất' = CALCULATE(DISTINCTCOUNT(FactSales[OrderId]), FactSales[Trạng thái đơn] = "Completed")
+		formatString: #,0
+		lineageTag: ce10ed19-4f7a-4b31-9287-9c1f1d9be89c
+
+	measure 'Tổng đơn phát sinh' = DISTINCTCOUNT(FactSales[OrderId])
+		formatString: #,0
+		lineageTag: 2a357f67-4304-4491-9ac0-0ccaa2029567
+
+	measure 'Đơn đã hủy' = CALCULATE(DISTINCTCOUNT(FactSales[OrderId]), FactSales[Trạng thái đơn] = "Cancelled")
+		formatString: #,0
+		lineageTag: 778de2ae-c3bf-40f6-8a51-5ce4dfbc2816
+
+	measure 'Tỷ lệ hủy đơn %' = DIVIDE([Đơn đã hủy], [Tổng đơn phát sinh], 0)
+		formatString: 0.0%
+		lineageTag: b0ae07ef-85d6-4968-8275-e21d8f865962
+
+	measure 'Giá trị đơn TB (AOV)' = DIVIDE([Doanh thu thuần], [Đơn hoàn tất], 0)
+		formatString: #,0 "₫"
+		lineageTag: 9e934df5-7941-496c-866d-0d576885e172
+
+	measure 'SL bán ra' = CALCULATE(SUM(FactSales[Quantity]), FactSales[Trạng thái đơn] = "Completed")
+		formatString: #,0
+		lineageTag: 77f71b50-be8f-4c65-ad87-154475e46280
+
+	measure 'Giá trị nhập kho tổng' = SUM(FactCentralIntake[TotalCost])
+		formatString: #,0 "₫"
+		lineageTag: 9a2229aa-f4e2-4781-935f-5c233e93dc69
+
+	measure 'SL nhập kho tổng' = SUM(FactCentralIntake[Quantity])
+		formatString: #,0
+		lineageTag: eb533531-9916-4142-a48e-12868bdf6e45
+
+	measure 'Giá trị cấp hàng CN' = SUM(FactBranchTransfer[TransferValue])
+		formatString: #,0 "₫"
+		lineageTag: d0726cd4-40aa-4211-89f9-bfdd45abb606
+
+	measure 'SL cấp hàng CN' = SUM(FactBranchTransfer[Quantity])
+		formatString: #,0
+		lineageTag: b0908bfc-66c4-47bf-a0f3-07dae1812e1d
+
+	measure 'Tồn ghi sổ' = SUM(CurrentInventory[OnHandQty])
+		formatString: #,0
+		lineageTag: 8d17ea5e-527e-4008-a213-b626f2f59d43
+
+	measure 'Tồn khả dụng' = SUM(CurrentInventory[AvailableQty])
+		formatString: #,0
+		lineageTag: b160fc12-45c7-4d24-a7a3-2073ef66f92a
+
+	measure 'Dòng cần bổ sung' = CALCULATE(COUNTROWS(CurrentInventory), CurrentInventory[Trạng thái tồn] IN {"Red", "Yellow"})
+		formatString: #,0
+		lineageTag: 08a01991-739e-4c98-99d2-e6051f531091
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: ebffa75c-2665-4bd1-8931-7a394ab30337
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source = let Source = #table({"Placeholder"}, {{1}}) in Source
+

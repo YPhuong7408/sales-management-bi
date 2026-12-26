@@ -1,0 +1,100 @@
+table DimDate
+	lineageTag: a7cd6a8d-472a-48f8-bdc8-43ccae325a55
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		lineageTag: 3a9fab25-d1ef-4061-ab91-b245e8cff1c0
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Ngày
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: c0cfbfe2-8ea9-42a1-a3e2-b750eb637496
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Thứ
+		dataType: string
+		lineageTag: 57278b61-5dc2-42f3-8d66-eeb18940e8b5
+		summarizeBy: none
+		sourceColumn: DayNameVi
+		sortByColumn: DayOfWeek
+
+	column DayOfWeek
+		dataType: int64
+		lineageTag: 7462076b-ce73-42f6-bc58-cd3666a4414e
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	column 'Cuối tuần'
+		dataType: boolean
+		lineageTag: 686daac2-b82f-4b11-b41e-2689cce7b516
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	column 'Tháng số'
+		dataType: int64
+		lineageTag: f3d7eadd-143e-4620-9200-f127c0a67265
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column 'Tên tháng'
+		dataType: string
+		lineageTag: eafc2cdc-8987-4a7e-8e39-5c3420c7e676
+		summarizeBy: none
+		sourceColumn: MonthNameVi
+		sortByColumn: 'Tháng số'
+
+	column Năm-Tháng
+		dataType: string
+		lineageTag: 8954d988-c822-46ab-be8c-83efabb0c591
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Quý
+		dataType: string
+		lineageTag: a8e7d0ca-2f3c-4b80-94c8-ac582af61c08
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+	column Năm
+		dataType: int64
+		lineageTag: de88e230-14d2-495a-86c3-7067f788d13c
+		summarizeBy: none
+		sourceColumn: YearNumber
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 484b9971-dd18-4cf8-83de-6cae4f33ce60
+		summarizeBy: sum
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 992709ff-060d-46e6-a644-829ec4e055fd
+		summarizeBy: sum
+		sourceColumn: WeekOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: baa8e5d7-d6b2-48b6-ae58-aa8a7854c3c2
+		summarizeBy: sum
+		sourceColumn: QuarterNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="DimDate"]}[Data] in Data
+

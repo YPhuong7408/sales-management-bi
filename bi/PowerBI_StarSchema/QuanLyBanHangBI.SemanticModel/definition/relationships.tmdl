@@ -1,0 +1,103 @@
+relationship Sales_Date
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.DateKey
+
+relationship Sales_Store
+	fromColumn: FactSales.StoreKey
+	toColumn: DimStore.StoreKey
+
+relationship Sales_Product
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship Sales_Customer
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship Sales_Employee
+	fromColumn: FactSales.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+relationship Intake_Date
+	fromColumn: FactCentralIntake.DateKey
+	toColumn: DimDate.DateKey
+
+relationship Intake_Product
+	fromColumn: FactCentralIntake.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship Intake_Warehouse
+	fromColumn: FactCentralIntake.WarehouseKey
+	toColumn: DimWarehouse.WarehouseKey
+
+relationship Intake_Employee
+	fromColumn: FactCentralIntake.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+relationship Transfer_Date
+	fromColumn: FactBranchTransfer.DateKey
+	toColumn: DimDate.DateKey
+
+relationship Transfer_Product
+	fromColumn: FactBranchTransfer.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship Transfer_DestWh
+	fromColumn: FactBranchTransfer.DestWarehouseKey
+	toColumn: DimWarehouse.WarehouseKey
+
+relationship Transfer_SourceWh
+	isActive: false
+	fromColumn: FactBranchTransfer.SourceWarehouseKey
+	toColumn: DimWarehouse.WarehouseKey
+
+relationship Transfer_DestStore
+	fromColumn: FactBranchTransfer.DestStoreKey
+	toColumn: DimStore.StoreKey
+
+relationship Transfer_Employee
+	fromColumn: FactBranchTransfer.EmployeeKey
+	toColumn: DimEmployee.EmployeeKey
+
+relationship Inv_Warehouse
+	fromColumn: CurrentInventory.WarehouseKey
+	toColumn: DimWarehouse.WarehouseKey
+
+relationship Inv_Store
+	fromColumn: CurrentInventory.StoreKey
+	toColumn: DimStore.StoreKey
+
+relationship Inv_Product
+	fromColumn: CurrentInventory.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 036f3630-5175-4c78-b80e-bfe5359470d4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomer.CreatedAtUTC
+	toColumn: LocalDateTable_69c933b6-356f-45c0-a998-0f342f152b3d.Date
+
+relationship a03dce3f-b927-43d3-9117-682ac3359762
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSales.CompletedAtVN
+	toColumn: LocalDateTable_70780a22-2dec-4ad4-b486-789dc0c3d0ef.Date
+
+relationship 5429f710-10b3-47a5-88a0-2d999cd08ab5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactCentralIntake.ExpiryDate
+	toColumn: LocalDateTable_1c2262bb-a4b0-47b3-9482-5bc6c3c2a5ca.Date
+
+relationship 0ed75d3e-3f0f-4fb2-b70f-3e8243a2b5c9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactCentralIntake.ConfirmedAtVN
+	toColumn: LocalDateTable_e0771c6d-366c-480e-93f6-231b6f5fa371.Date
+
+relationship d172b101-bef1-45ba-aee8-870a623b779f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactBranchTransfer.ReceivedAtVN
+	toColumn: LocalDateTable_68420be6-e2f4-4a3a-a6de-75f3b4f4ff34.Date
+
+relationship AutoDetected_4b02e780-f014-42af-b98e-4b2fe88b0f98
+	isActive: false
+	fromColumn: DimEmployee.StoreId
+	toColumn: DimStore.StoreId
+

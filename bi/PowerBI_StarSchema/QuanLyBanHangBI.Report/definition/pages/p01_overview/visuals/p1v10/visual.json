@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p1v10",
+  "position": {
+    "x": 16,
+    "y": 206,
+    "z": 10,
+    "height": 498,
+    "width": 790,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Năm-Tháng"
+                }
+              },
+              "queryRef": "DimDate.Năm-Tháng",
+              "active": true,
+              "displayName": "Năm-Tháng"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Doanh thu thuần"
+                }
+              },
+              "queryRef": "_Measures.Doanh thu thuần",
+              "displayName": "Doanh thu thuần"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lợi nhuận gộp"
+                }
+              },
+              "queryRef": "_Measures.Lợi nhuận gộp",
+              "displayName": "Lợi nhuận gộp"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "Năm-Tháng"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Xu hướng Doanh thu thuần & Lợi nhuận gộp theo tháng'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

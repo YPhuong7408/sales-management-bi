@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p4v05",
+  "position": {
+    "x": 283,
+    "y": 92,
+    "z": 5,
+    "width": 255,
+    "height": 96,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Giá trị cấp hàng CN"
+                }
+              },
+              "queryRef": "_Measures.Giá trị cấp hàng CN",
+              "displayName": "Giá trị cấp hàng CN"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

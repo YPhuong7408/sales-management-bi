@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <DeploymentModel>Project</DeploymentModel>
+  <ProductVersion>16.0.5035.3</ProductVersion>
+  <SchemaVersion>9.0.1.0</SchemaVersion>
+  <State>
+    <FullPath>SalesManagementBI_ETL.dtproj</FullPath>
+    <Name>SalesManagementBI_ETL</Name>
+    <DataSources />
+    <DataSourceViews />
+    <DeploymentModelSpecificContent>
+      <Manifest>
+        <SSIS:Project xmlns:SSIS="www.microsoft.com/SqlServer/SSIS" SSIS:ProtectionLevel="EncryptSensitiveWithUserKey">
+          <SSIS:Properties>
+            <SSIS:Property SSIS:Name="ID">{9F8D2E10-7A4B-4D1E-9C3A-200000000001}</SSIS:Property>
+            <SSIS:Property SSIS:Name="Name">SalesManagementBI_ETL</SSIS:Property>
+            <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+            <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+            <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+            <SSIS:Property SSIS:Name="VersionComments">SSIS ETL Project for QuanLyBanHangBI_DW</SSIS:Property>
+            <SSIS:Property SSIS:Name="CreationName">SSIS:Project</SSIS:Property>
+          </SSIS:Properties>
+          <SSIS:Packages>
+            <SSIS:Package SSIS:Name="Load_QuanLyBanHangBI_DW.dtsx" SSIS:EntryPoint="1" />
+          </SSIS:Packages>
+          <SSIS:ConnectionManagers />
+          <SSIS:DeploymentInfo>
+            <SSIS:ProjectConnectionParameters />
+            <SSIS:PackageInfo>
+              <SSIS:PackageMetaData SSIS:Name="Load_QuanLyBanHangBI_DW.dtsx">
+                <SSIS:Properties>
+                  <SSIS:Property SSIS:Name="ID">{9F8D2E10-7A4B-4D1E-9C3A-100000000001}</SSIS:Property>
+                  <SSIS:Property SSIS:Name="Name">Load_QuanLyBanHangBI_DW</SSIS:Property>
+                  <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                  <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                  <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                  <SSIS:Property SSIS:Name="Description">ETL OLTP to QuanLyBanHangBI_DW Star Schema</SSIS:Property>
+                </SSIS:Properties>
+              </SSIS:PackageMetaData>
+            </SSIS:PackageInfo>
+          </SSIS:DeploymentInfo>
+        </SSIS:Project>
+      </Manifest>
+    </DeploymentModelSpecificContent>
+  </State>
+</Project>

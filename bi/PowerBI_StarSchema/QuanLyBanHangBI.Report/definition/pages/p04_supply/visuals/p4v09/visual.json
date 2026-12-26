@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p4v09",
+  "position": {
+    "x": 16,
+    "y": 200,
+    "z": 9,
+    "height": 504,
+    "width": 620,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Năm-Tháng"
+                }
+              },
+              "queryRef": "DimDate.Năm-Tháng",
+              "active": true,
+              "displayName": "Năm-Tháng"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "SL nhập kho tổng"
+                }
+              },
+              "queryRef": "_Measures.SL nhập kho tổng",
+              "displayName": "SL nhập kho tổng"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "SL cấp hàng CN"
+                }
+              },
+              "queryRef": "_Measures.SL cấp hàng CN",
+              "displayName": "SL cấp hàng CN"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "SL bán ra"
+                }
+              },
+              "queryRef": "_Measures.SL bán ra",
+              "displayName": "SL bán ra"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "Năm-Tháng"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Đối chiếu lưu lượng Nhập kho tổng - Cấp hàng CN - Bán ra'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

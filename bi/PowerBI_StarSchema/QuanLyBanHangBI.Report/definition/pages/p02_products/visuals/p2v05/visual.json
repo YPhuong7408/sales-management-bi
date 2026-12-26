@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p2v05",
+  "position": {
+    "x": 720,
+    "y": 92,
+    "z": 5,
+    "height": 300,
+    "width": 544,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "Nhóm chính"
+                }
+              },
+              "queryRef": "DimProduct.Nhóm chính",
+              "active": true,
+              "displayName": "Nhóm chính"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Doanh thu thuần"
+                }
+              },
+              "queryRef": "_Measures.Doanh thu thuần",
+              "displayName": "Doanh thu thuần"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cơ cấu Doanh thu theo Nhóm sản phẩm chính'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

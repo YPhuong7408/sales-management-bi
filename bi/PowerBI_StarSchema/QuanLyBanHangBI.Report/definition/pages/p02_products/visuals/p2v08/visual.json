@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p2v08",
+  "position": {
+    "x": 998,
+    "y": 404,
+    "z": 8,
+    "height": 300,
+    "width": 266,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "Thanh toán"
+                }
+              },
+              "queryRef": "FactSales.Thanh toán",
+              "active": true,
+              "displayName": "Thanh toán"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Doanh thu thuần"
+                }
+              },
+              "queryRef": "_Measures.Doanh thu thuần",
+              "displayName": "Doanh thu thuần"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Phương thức thanh toán'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

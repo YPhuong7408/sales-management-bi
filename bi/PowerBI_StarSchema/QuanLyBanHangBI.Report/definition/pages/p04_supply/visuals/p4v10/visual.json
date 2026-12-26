@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p4v10",
+  "position": {
+    "x": 650,
+    "y": 200,
+    "z": 10,
+    "width": 614,
+    "height": 504,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimWarehouse"
+                    }
+                  },
+                  "Property": "Tên kho"
+                }
+              },
+              "queryRef": "DimWarehouse.Tên kho",
+              "displayName": "Tên kho"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "SKU"
+                }
+              },
+              "queryRef": "DimProduct.SKU",
+              "displayName": "SKU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "Sản phẩm"
+                }
+              },
+              "queryRef": "DimProduct.Sản phẩm",
+              "displayName": "Sản phẩm"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tồn ghi sổ"
+                }
+              },
+              "queryRef": "_Measures.Tồn ghi sổ",
+              "displayName": "Tồn ghi sổ"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tồn khả dụng"
+                }
+              },
+              "queryRef": "_Measures.Tồn khả dụng",
+              "displayName": "Tồn khả dụng"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrentInventory"
+                    }
+                  },
+                  "Property": "MinThreshold"
+                }
+              },
+              "queryRef": "CurrentInventory.MinThreshold",
+              "displayName": "Ngưỡng thấp"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CurrentInventory"
+                    }
+                  },
+                  "Property": "Trạng thái tồn"
+                }
+              },
+              "queryRef": "CurrentInventory.Trạng thái tồn",
+              "displayName": "Trạng thái tồn"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Danh sách tồn kho hiện tại & cảnh báo ngưỡng'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+table DimEmployee
+	lineageTag: fc1dadae-ef7b-463e-b348-2949a3defb49
+
+	column EmployeeKey
+		dataType: int64
+		lineageTag: 7be1c29c-fc3a-4473-9346-ff0278b14b8f
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column 'Mã nhân viên'
+		dataType: string
+		lineageTag: fa2ca6ef-7206-4be4-8562-c55208f653e8
+		summarizeBy: none
+		sourceColumn: EmployeeCode
+
+	column 'Nhân viên'
+		dataType: string
+		lineageTag: 08681204-7cc3-4193-bbb9-19306cd0a8df
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+	column 'Vai trò'
+		dataType: string
+		lineageTag: 9184ee23-7d5f-4d01-9787-a8404a2b0e2d
+		summarizeBy: none
+		sourceColumn: RoleName
+
+	column 'Nơi làm việc'
+		dataType: string
+		lineageTag: ed71da24-cd69-417c-b015-ad587bc70e7b
+		summarizeBy: none
+		sourceColumn: WorkLocation
+
+	column EmployeeId
+		dataType: int64
+		formatString: 0
+		lineageTag: 62cdf68d-697d-4dd6-a7bb-df6d4994e60b
+		summarizeBy: count
+		sourceColumn: EmployeeId
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreId
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dcefe18-80c7-4705-b02d-a1d30b0604b1
+		summarizeBy: count
+		sourceColumn: StoreId
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleCode
+		dataType: string
+		lineageTag: 2e639ecd-7ad3-44e3-89f2-f71d947955c8
+		summarizeBy: none
+		sourceColumn: RoleCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6a3fa278-c408-43c0-8036-14fd4a030514
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEmployee = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="DimEmployee"]}[Data] in Data
+

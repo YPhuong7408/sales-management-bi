@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p4v04",
+  "position": {
+    "x": 16,
+    "y": 92,
+    "z": 4,
+    "width": 255,
+    "height": 96,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Giá trị nhập kho tổng"
+                }
+              },
+              "queryRef": "_Measures.Giá trị nhập kho tổng",
+              "displayName": "Giá trị nhập kho tổng"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

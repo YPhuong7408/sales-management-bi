@@ -1,0 +1,126 @@
+table FactCentralIntake
+	lineageTag: f3009231-8113-43e1-8fe7-56a86b6f6919
+
+	column IntakeKey
+		dataType: int64
+		lineageTag: c97a71d1-d80c-4db7-932f-67fbea737d72
+		summarizeBy: count
+		sourceColumn: IntakeKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceiptId
+		dataType: int64
+		lineageTag: 600dc6b9-ef0e-421c-bd93-3207ad3d4ce9
+		summarizeBy: count
+		sourceColumn: ReceiptId
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		lineageTag: e9390ef2-19c5-49c4-82cc-89c7ce17165d
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column ProductKey
+		dataType: int64
+		lineageTag: aac8de38-f3d5-4b0d-9492-b70949418ea0
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column WarehouseKey
+		dataType: int64
+		lineageTag: edc6b0a3-7834-42c8-82ab-bf1117651672
+		summarizeBy: none
+		sourceColumn: WarehouseKey
+
+	column EmployeeKey
+		dataType: int64
+		lineageTag: 05ca9f1a-a935-4cef-853c-2d72ea191061
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: cd4dd6fc-ffbe-432c-ad5e-e5fe1ba4b5be
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column TotalCost
+		dataType: double
+		formatString: #,0
+		lineageTag: 9b450b87-434d-4c25-abdb-9d49286e075b
+		summarizeBy: sum
+		sourceColumn: TotalCost
+
+	column ReceiptDetailId
+		dataType: int64
+		formatString: 0
+		lineageTag: f579c2cc-94ff-4cd1-955a-94f6926a46d4
+		summarizeBy: count
+		sourceColumn: ReceiptDetailId
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceiptCode
+		dataType: string
+		lineageTag: b9012e22-6626-411b-ad9d-ce9640daa9d6
+		summarizeBy: none
+		sourceColumn: ReceiptCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		lineageTag: f33bedc9-b589-4322-9067-66bf03fb5489
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitSnapshot
+		dataType: string
+		lineageTag: 451264e8-86c9-4f97-9252-dab93b15a55d
+		summarizeBy: none
+		sourceColumn: UnitSnapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a2361d0d-c75a-47af-b461-94c0bcc23585
+		summarizeBy: none
+		sourceColumn: ExpiryDate
+
+		variation Variation
+			isDefault
+			relationship: 5429f710-10b3-47a5-88a0-2d999cd08ab5
+			defaultHierarchy: LocalDateTable_1c2262bb-a4b0-47b3-9482-5bc6c3c2a5ca.'Phân cấp ngày tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ConfirmedAtVN
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ab46c6c5-d548-432d-8ae5-90d05b7fdf5e
+		summarizeBy: none
+		sourceColumn: ConfirmedAtVN
+
+		variation Variation
+			isDefault
+			relationship: 0ed75d3e-3f0f-4fb2-b70f-3e8243a2b5c9
+			defaultHierarchy: LocalDateTable_e0771c6d-366c-480e-93f6-231b6f5fa371.'Phân cấp ngày tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCentralIntake = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="FactCentralIntake"]}[Data] in Data
+

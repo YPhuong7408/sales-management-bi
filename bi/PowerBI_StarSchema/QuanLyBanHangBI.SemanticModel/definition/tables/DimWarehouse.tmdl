@@ -1,0 +1,57 @@
+table DimWarehouse
+	lineageTag: 4cf126ad-816a-4408-93e8-206d998d85b6
+
+	column WarehouseKey
+		dataType: int64
+		lineageTag: 60108309-e6a4-4127-a562-9e3e74a63ebd
+		summarizeBy: none
+		sourceColumn: WarehouseKey
+
+	column WarehouseId
+		dataType: int64
+		lineageTag: 0ea295bc-7ecb-4828-82b1-4f35de218250
+		summarizeBy: none
+		sourceColumn: WarehouseId
+
+	column 'Mã kho'
+		dataType: string
+		lineageTag: 3e50ec8f-fa33-4151-832b-dbb6982e9789
+		summarizeBy: none
+		sourceColumn: WarehouseCode
+
+	column 'Tên kho'
+		dataType: string
+		lineageTag: 41f84806-fd6b-4f78-be1f-32386b553fa1
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+	column 'Loại kho'
+		dataType: string
+		lineageTag: 865b267c-023e-47c9-bad0-ef8ed0cf30d6
+		summarizeBy: none
+		sourceColumn: WarehouseType
+
+	column StoreId
+		dataType: int64
+		lineageTag: 0b3c78f9-5aef-445b-93a0-818af92ae5f3
+		summarizeBy: none
+		sourceColumn: StoreId
+
+	column 'Đang hoạt động'
+		dataType: boolean
+		lineageTag: 6240a4f1-3982-47c0-b6ac-ab4550794051
+		summarizeBy: none
+		sourceColumn: IsActive
+
+	column Address
+		dataType: string
+		lineageTag: c0b776b1-87ac-48ea-b3be-1ca556f6e5ef
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimWarehouse = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="DimWarehouse"]}[Data] in Data
+

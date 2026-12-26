@@ -1,0 +1,32 @@
+model Model
+	culture: vi-VN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimDate","DimStore","DimWarehouse","DimProduct","DimCustomer","DimEmployee","FactSales","FactCentralIntake","FactBranchTransfer","CurrentInventory","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimDate
+ref table DimStore
+ref table DimWarehouse
+ref table DimProduct
+ref table DimCustomer
+ref table DimEmployee
+ref table FactSales
+ref table FactCentralIntake
+ref table FactBranchTransfer
+ref table CurrentInventory
+ref table _Measures
+ref table DateTableTemplate_e8f5a8c9-02e2-4d27-bca0-bfef0b459b3e
+ref table LocalDateTable_69c933b6-356f-45c0-a998-0f342f152b3d
+ref table LocalDateTable_70780a22-2dec-4ad4-b486-789dc0c3d0ef
+ref table LocalDateTable_1c2262bb-a4b0-47b3-9482-5bc6c3c2a5ca
+ref table LocalDateTable_e0771c6d-366c-480e-93f6-231b6f5fa371
+ref table LocalDateTable_68420be6-e2f4-4a3a-a6de-75f3b4f4ff34
+

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p3v05",
+  "position": {
+    "x": 16,
+    "y": 396,
+    "z": 5,
+    "width": 1248,
+    "height": 308,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "Mã khách hàng"
+                }
+              },
+              "queryRef": "DimCustomer.Mã khách hàng",
+              "displayName": "Mã khách hàng"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "Khách hàng"
+                }
+              },
+              "queryRef": "DimCustomer.Khách hàng",
+              "displayName": "Khách hàng"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Đơn hoàn tất"
+                }
+              },
+              "queryRef": "_Measures.Đơn hoàn tất",
+              "displayName": "Đơn hoàn tất"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Doanh thu thuần"
+                }
+              },
+              "queryRef": "_Measures.Doanh thu thuần",
+              "displayName": "Doanh thu thuần"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Giá trị đơn TB (AOV)"
+                }
+              },
+              "queryRef": "_Measures.Giá trị đơn TB (AOV)",
+              "displayName": "Giá trị đơn TB (AOV)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Doanh thu thuần"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Xếp hạng Khách hàng theo Doanh thu & Tần suất mua'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

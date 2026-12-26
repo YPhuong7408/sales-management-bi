@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p4v07",
+  "position": {
+    "x": 792,
+    "y": 92,
+    "z": 7,
+    "width": 230,
+    "height": 96,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tồn khả dụng"
+                }
+              },
+              "queryRef": "_Measures.Tồn khả dụng",
+              "displayName": "Tồn khả dụng"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+table DimProduct
+	lineageTag: a8c1f334-3028-4f92-bc72-8e0bf54ca666
+
+	column ProductKey
+		dataType: int64
+		lineageTag: 4bf26d08-4ef2-4556-b6c8-a943666351d8
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column ProductId
+		dataType: int64
+		lineageTag: 9484af11-fa8e-492d-ad4c-34ef81fd8019
+		summarizeBy: none
+		sourceColumn: ProductId
+
+	column SKU
+		dataType: string
+		lineageTag: 0122f8f8-6ef2-478b-9d72-9a71de02b438
+		summarizeBy: none
+		sourceColumn: Sku
+
+	column 'Sản phẩm'
+		dataType: string
+		lineageTag: 649ad671-bb2f-46f1-bf02-4d4294cca39a
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column 'Danh mục'
+		dataType: string
+		lineageTag: d9f208f6-aca7-4da2-a118-cf81fd674c41
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+	column 'Nhóm chính'
+		dataType: string
+		lineageTag: f90dd776-0c32-4c33-8eb9-413fb5d7387c
+		summarizeBy: none
+		sourceColumn: MainGroup
+
+	column 'Thương hiệu'
+		dataType: string
+		lineageTag: e6709a4c-1ee8-4d76-b08e-05a186d1cadb
+		summarizeBy: none
+		sourceColumn: Brand
+
+	column 'Đơn vị tính'
+		dataType: string
+		lineageTag: 3c5b5363-2701-48c6-aa8f-cdb95f37244c
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column 'Giá niêm yết'
+		dataType: double
+		formatString: #,0
+		lineageTag: c7845f4b-0507-46e6-b7d0-7ddcc3d17d42
+		summarizeBy: sum
+		sourceColumn: CurrentSalePrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Đang kinh doanh'
+		dataType: boolean
+		lineageTag: 837c259f-f53d-4ed6-8bb0-29c57f58059e
+		summarizeBy: none
+		sourceColumn: IsActive
+
+	column CategoryId
+		dataType: int64
+		formatString: 0
+		lineageTag: 27f2d34e-9f34-4f56-9bef-f391b066aa8c
+		summarizeBy: count
+		sourceColumn: CategoryId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Capacity
+		dataType: string
+		lineageTag: 307c343b-562d-4b98-8284-b28de52cf9c6
+		summarizeBy: none
+		sourceColumn: Capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pack
+		dataType: string
+		lineageTag: 41bc1f99-e0f4-40a7-86d9-54eb7ae906d7
+		summarizeBy: none
+		sourceColumn: Pack
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReorderLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 9beb92ee-38eb-4b82-964e-6269bc9848bb
+		summarizeBy: sum
+		sourceColumn: ReorderLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="DimProduct"]}[Data] in Data
+

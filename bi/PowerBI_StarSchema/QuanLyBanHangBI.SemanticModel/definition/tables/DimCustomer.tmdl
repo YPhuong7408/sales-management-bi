@@ -1,0 +1,54 @@
+table DimCustomer
+	lineageTag: b5912f4e-d61c-4e6a-93a0-214a6e9243b3
+
+	column CustomerKey
+		dataType: int64
+		lineageTag: fb61bfa7-a64d-4e68-a34a-64132f91fc2a
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column 'Mã khách hàng'
+		dataType: string
+		lineageTag: e3f00327-5246-495a-a64a-02625321dffb
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+	column 'Khách hàng'
+		dataType: string
+		lineageTag: a9d2bbef-86b1-4f27-8771-cda733da8e1b
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column 'Khách lẻ'
+		dataType: boolean
+		lineageTag: 1b5b6583-d73c-43fd-bf62-d98dc883f318
+		summarizeBy: none
+		sourceColumn: IsAnonymous
+
+	column CustomerId
+		dataType: int64
+		formatString: 0
+		lineageTag: eeb1ceeb-6687-46b9-b53c-dd9073e91316
+		summarizeBy: count
+		sourceColumn: CustomerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedAtUTC
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f7be5362-47c7-4bf3-87f1-380d8df78866
+		summarizeBy: none
+		sourceColumn: CreatedAtUTC
+
+		variation Variation
+			isDefault
+			relationship: 036f3630-5175-4c78-b80e-bfe5359470d4
+			defaultHierarchy: LocalDateTable_69c933b6-356f-45c0-a998-0f342f152b3d.'Phân cấp ngày tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="DimCustomer"]}[Data] in Data
+

@@ -1,0 +1,170 @@
+table FactSales
+	lineageTag: 02ffa5d3-a7ac-4275-bceb-9a8e19f89e07
+
+	column SalesKey
+		dataType: int64
+		lineageTag: 2dc4ffd9-c8ea-4430-a078-4b3a73afd189
+		summarizeBy: count
+		sourceColumn: SalesKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderId
+		dataType: int64
+		lineageTag: fda348c9-ba3f-466a-83c6-dadcb4fb8fbf
+		summarizeBy: count
+		sourceColumn: OrderId
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCode
+		dataType: string
+		lineageTag: cd5d0310-17d1-464b-a2f9-a5caad14898a
+		summarizeBy: none
+		sourceColumn: OrderCode
+
+	column 'Trạng thái đơn'
+		dataType: string
+		lineageTag: 4b3051da-4827-4d95-bdc7-320443cb36fe
+		summarizeBy: none
+		sourceColumn: OrderStatus
+
+	column 'Kênh bán'
+		dataType: string
+		lineageTag: c1777592-8f09-4faa-adf8-68d5ebe5136c
+		summarizeBy: none
+		sourceColumn: SalesChannel
+
+	column 'Thanh toán'
+		dataType: string
+		lineageTag: d6834935-2902-41db-a48e-af9c2c18be37
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+	column DateKey
+		dataType: int64
+		lineageTag: 40bb3e5f-26d4-4706-be44-ecebe3a69954
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column 'Giờ mua (VN)'
+		dataType: int64
+		lineageTag: 17a9c9ce-67c7-4a57-a358-5d2d7d71f6b5
+		summarizeBy: sum
+		sourceColumn: OrderHourVN
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		lineageTag: 58e9b715-3af6-47a0-8b70-7cfcfa7e24dd
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column StoreKey
+		dataType: int64
+		lineageTag: 5e93b8e7-327f-43e7-92d7-7cbfa8a9bdfc
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column CustomerKey
+		dataType: int64
+		lineageTag: cfe185e0-2322-493e-aabe-decfaef783c9
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column EmployeeKey
+		dataType: int64
+		lineageTag: 7b1bc589-1553-4743-a561-369d8fccce44
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4b408688-5637-447d-bf9f-c25f9dff6c2e
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column GrossAmount
+		dataType: double
+		formatString: #,0
+		lineageTag: bb77d174-52c5-4acb-823e-921b89ccee9d
+		summarizeBy: sum
+		sourceColumn: GrossAmount
+
+	column DiscountAmount
+		dataType: double
+		formatString: #,0
+		lineageTag: 1054f7cf-90dd-441f-81c4-d24068241f2d
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+	column NetRevenue
+		dataType: double
+		formatString: #,0
+		lineageTag: 84c8acf4-8c99-4147-87ca-aad5e4cf422c
+		summarizeBy: sum
+		sourceColumn: NetRevenue
+
+	column COGS
+		dataType: double
+		formatString: #,0
+		lineageTag: a4a45e68-9a22-426c-be5c-58ad23f0c471
+		summarizeBy: sum
+		sourceColumn: COGS
+
+	column GrossProfit
+		dataType: double
+		formatString: #,0
+		lineageTag: 0983d509-3dc0-4bc5-a58d-f20eadd555b6
+		summarizeBy: sum
+		sourceColumn: GrossProfit
+
+	column OrderDetailId
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d6eee2e-5334-4cde-9dc7-4fa453f9ebad
+		summarizeBy: count
+		sourceColumn: OrderDetailId
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: be3500cf-5094-410c-bd1c-c66b804170bc
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		lineageTag: 6b1ff79b-7c79-48f4-9c9a-b91668c5e388
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CompletedAtVN
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10fab69b-ee60-4842-9289-bf95ce16728f
+		summarizeBy: none
+		sourceColumn: CompletedAtVN
+
+		variation Variation
+			isDefault
+			relationship: a03dce3f-b927-43d3-9117-682ac3359762
+			defaultHierarchy: LocalDateTable_70780a22-2dec-4ad4-b486-789dc0c3d0ef.'Phân cấp ngày tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSales = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="FactSales"]}[Data] in Data
+

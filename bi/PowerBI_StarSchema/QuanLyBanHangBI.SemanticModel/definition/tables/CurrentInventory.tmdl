@@ -1,0 +1,113 @@
+table CurrentInventory
+	lineageTag: c179079d-d05e-4a08-afb5-1e142aeb096b
+
+	column SnapshotDateKey
+		dataType: int64
+		lineageTag: 5bc7b214-afb6-4aec-8cf1-01726a453171
+		summarizeBy: none
+		sourceColumn: SnapshotDateKey
+
+	column WarehouseKey
+		dataType: int64
+		lineageTag: 800c9dea-4226-4035-826b-84e8fec74e7e
+		summarizeBy: none
+		sourceColumn: WarehouseKey
+
+	column StoreKey
+		dataType: int64
+		lineageTag: e1d31e3b-d614-48ef-8e44-646f9f4c458e
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column ProductKey
+		dataType: int64
+		lineageTag: 50de7d74-4c7e-4e8f-9f0c-445e6aa9b86f
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column OnHandQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: c8d4e474-c817-4115-9eaa-85834544d2ab
+		summarizeBy: sum
+		sourceColumn: OnHandQty
+
+	column ReservedQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 67cd809f-e216-4873-b34c-1aaf9b84344a
+		summarizeBy: sum
+		sourceColumn: ReservedQty
+
+	column AvailableQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9dd1dc01-18e3-4fba-997b-69d03470241a
+		summarizeBy: sum
+		sourceColumn: AvailableQty
+
+	column UsableQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3f893f1d-dd40-4ad8-b165-239f1460dc44
+		summarizeBy: sum
+		sourceColumn: UsableQty
+
+	column MinThreshold
+		dataType: int64
+		formatString: #,0
+		lineageTag: fe73307d-b6b9-4228-96c5-514486bce1b2
+		summarizeBy: none
+		sourceColumn: MinThreshold
+
+	column Expiring7DaysQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0ab3138c-9e08-4ef2-b52f-5d444908e697
+		summarizeBy: sum
+		sourceColumn: Expiring7DaysQty
+
+	column ExpiredQty
+		dataType: int64
+		formatString: #,0
+		lineageTag: fec7fff1-f6d7-403c-8f0c-99a364074b45
+		summarizeBy: sum
+		sourceColumn: ExpiredQty
+
+	column 'Trạng thái tồn'
+		dataType: string
+		lineageTag: 7ed2d1ef-d209-407e-b700-996179378fe5
+		summarizeBy: none
+		sourceColumn: AlertStatus
+
+	column ShippingQty
+		dataType: int64
+		formatString: 0
+		lineageTag: cd24e46c-9418-445b-9fa9-40d5d2954805
+		summarizeBy: sum
+		sourceColumn: ShippingQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxThreshold
+		dataType: int64
+		formatString: 0
+		lineageTag: f38ec9ef-6a95-4c07-a286-682eda0fb8ad
+		summarizeBy: sum
+		sourceColumn: MaxThreshold
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsConfigured
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 982fa7cc-617b-4ba9-a2b0-35901c4ebbf7
+		summarizeBy: none
+		sourceColumn: IsConfigured
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CurrentInventory = m
+		mode: import
+		source = let Source = Sql.Database("localhost", "QuanLyBanHangBI_DW"), Data = Source{[Schema="pbi",Item="vw_CurrentInventory"]}[Data] in Data
+
