@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Development tools
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Database backups
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.trn
+*.bacpac
+
+# Power BI cache
+*.abf
+*.pbix
+**/.pbi/localSettings.json
+**/.pbi/unappliedChanges.json
+
+# SSIS
+*.ispac
+obj/
+
+# Temporary files
+.work/
+*.tmp
+*.bkp
+.DS_Store
+Thumbs.db
+
+# Private credentials
+*.pem
+*.key
+*.pfx
+
+# Local reports and archives
+test-reports/
+*.zip
+*.rar
